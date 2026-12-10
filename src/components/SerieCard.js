@@ -1,56 +1,41 @@
-import { Image, StyleSheet, Text, View } from 'react-native';
+// Traz a ferramentapara criar estilos
+import { StyleSheet } from 'react-native';
 
-// "props" são os dados que o componente recebe de fora (como os parâmetros de uma função)
+// Traz o "Cartão e o "Texto já prontos e bonitos da biblioteca React Native Paper
+import { Card, Text } from 'react-native-paper';
+
+// Cria um bloco reutilizável chamado SerieCard.
 export function SerieCard(props) {
+// "props" é como uma sacola com as informações que quem chamou esse cartão enviou para cá.
+  // Tira a série de dentro da sacola "props" para ficar mais fácil de usar no código
   const serie = props.serie;
 
-  // Começamos dizendo que não tem nota; se tiver na API, trocamos pelo número
+  // Começa dizendo que a série não tem nota (caso a internet não traga esse número)
   let nota = 'Sem nota';
+
+  // Se existir uma avaliação e uma média dentro dos dados da série, troca o texto pelo número real
   if (serie.rating && serie.rating.average) {
     nota = serie.rating.average;
   }
 
+ // Tudo o que está dentro do return é o que vai aparecer na tela.
+  // O <Card> abre a caixa do cartão já com bordas arredondadas, sombra e fundo branco.
   return (
-    <View style={styles.cartao}>
-      <Image
-        source={{ uri: serie.image.medium }}
-        style={styles.poster}
-      />
-
-      <View style={styles.info}>
-        <Text style={styles.titulo}>{serie.name}</Text>
-        <Text style={styles.texto}>Nota: {nota}</Text>
-        <Text style={styles.texto}>Status: {serie.status}</Text>
-      </View>
-    </View>
+    <Card style={styles.cartao} onPress={props.aoClicar}>
+      <Card.Cover source={{ uri: serie.image.medium }} />
+      <Card.Title title={serie.name} />
+      <Card.Content>
+        <Text>Nota: {nota}</Text>
+        <Text>Status: {serie.status}</Text>
+      </Card.Content>
+    </Card>
   );
 }
 
+// A única regra de aparência criada manualmente 
 const styles = StyleSheet.create({
   cartao: {
-    flexDirection: 'row', // Deixa a imagem na esquerda e os textos na direita
-    backgroundColor: '#ffffff',
-    borderRadius: 16,
-    padding: 10,
-    marginBottom: 12,
-  },
-  poster: {
-    width: 75,
-    height: 110,
-    borderRadius: 6,
-    marginRight: 12,
-  },
-  info: {
-    flex: 1, // Faz a caixa de texto ocupar o espaço que sobrou ao lado da foto
-  },
-  titulo: {
-    fontSize: 18,
-    fontWeight: 'SemiBold',
-    marginBottom: 6,
-  },
-  texto: {
-    fontSize: 14,
-    color: '#555555',
-    marginBottom: 4,
+    // espaço de 16 pixels embaixo de cada cartão para eles não ficarem grudados
+    marginBottom: 16,
   },
 });
